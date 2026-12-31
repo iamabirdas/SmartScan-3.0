@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartScan 3.0 — an AI-powered document scanning and processing toolkit with multilingual OCR, translation, image editing and PDF tools.">
+  <meta name="theme-color" content="#071426">
+  <title>SmartScan 3.0 — Intelligent Document Toolkit</title>
+  <style>
+    :root {
+      --bg: #071426;
+      --panel: #0d1e34;
+      --panel-2: #102640;
+      --text: #edf5ff;
+      --muted: #a8bad0;
+      --blue: #4da3ff;
+      --cyan: #56d6e8;
+      --line: rgba(173, 205, 240, .15);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 75% 0%, rgba(38, 119, 205, .20), transparent 36rem),
+        radial-gradient(ellipse at 0% 35%, rgba(39, 191, 211, .08), transparent 30rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 20, 38, .78);
+      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.03em; }
+    .logo {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      color: #061629; font-weight: 900; background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 8px 28px rgba(77, 163, 255, .22);
+    }
+    .navlinks { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .93rem; }
+    .navlinks a:hover { color: var(--text); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: .94rem;
+      border: 1px solid var(--line); transition: transform .2s, border-color .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); border-color: rgba(86, 214, 232, .55); }
+    .primary { color: #061629; background: linear-gradient(100deg, var(--cyan), #70b8ff); border: 0; }
+    .secondary { background: rgba(255,255,255,.035); }
+    .hero { padding: 94px 0 76px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; border: 1px solid rgba(86,214,232,.25);
+      border-radius: 999px; color: #9cebf2; background: rgba(86,214,232,.07); font-size: .83rem; font-weight: 700;
+    }
+    h1 { margin: 22px auto 16px; max-width: 850px; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.04; letter-spacing: -.065em; }
+    .gradient { background: linear-gradient(100deg, #f1f8ff 15%, #78c8ff 55%, #65e1e4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.2rem); }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .meta { margin-top: 26px; color: #8299b3; font-size: .86rem; }
+    .preview {
+      margin: 54px auto 0; max-width: 940px; padding: 12px; border-radius: 24px;
+      border: 1px solid rgba(140,190,235,.2); background: linear-gradient(145deg, rgba(25,54,84,.85), rgba(10,25,44,.9));
+      box-shadow: 0 30px 90px rgba(0,0,0,.32);
+    }
+    .preview-inner {
+      min-height: 260px; border-radius: 16px; padding: 26px; text-align: left;
+      background: linear-gradient(130deg, #0b1b30, #102b48); display: grid; grid-template-columns: 190px 1fr; gap: 24px;
+    }
+    .mock-sidebar { border-right: 1px solid var(--line); padding-right: 18px; }
+    .mock-label { color: #7f9ab8; font-size: .72rem; text-transform: uppercase; letter-spacing: .13em; margin: 8px 0 12px; }
+    .mock-item { padding: 9px 11px; margin: 5px 0; border-radius: 9px; color: #b7c9dc; font-size: .84rem; }
+    .mock-item.active { color: #dffaff; background: rgba(77,163,255,.16); border: 1px solid rgba(77,163,255,.18); }
+    .mock-main h3 { margin: 5px 0 5px; font-size: 1.4rem; }
+    .mock-main p { color: var(--muted); margin: 0 0 20px; font-size: .9rem; }
+    .mock-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .mock-card { min-height: 92px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.035); }
+    .mock-icon { font-size: 1.2rem; }
+    .mock-card strong { display: block; margin-top: 8px; font-size: .83rem; }
+    section { padding: 72px 0; }
+    .section-head { max-width: 680px; margin-bottom: 30px; }
+    .kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: .15em; font-size: .76rem; font-weight: 800; }
+    h2 { margin: 8px 0 10px; font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -.045em; line-height: 1.15; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      padding: 23px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(150deg, rgba(17,39,64,.9), rgba(11,27,47,.88));
+    }
+    .card-icon {
+      width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px;
+      background: rgba(77,163,255,.12); color: #8dccff; font-size: 1.25rem; margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 7px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .tech { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; color: #c4d5e7; background: rgba(255,255,255,.035); font-size: .88rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+    .step { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(13,30,52,.72); }
+    .step:before { counter-increment: step; content: "0" counter(step); display: block; color: var(--cyan); font-weight: 800; margin-bottom: 12px; }
+    .step h3 { margin: 0 0 7px; }
+    .step p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .cta {
+      padding: 36px; border: 1px solid rgba(86,214,232,.22); border-radius: 24px;
+      background: linear-gradient(110deg, rgba(28,91,137,.27), rgba(20,53,84,.55));
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .cta h2 { margin-top: 0; }
+    .cta p { color: var(--muted); margin-bottom: 0; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: #8299b3; font-size: .86rem; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 760px) {
+      .navlinks { display: none; }
+      .hero { padding: 68px 0 48px; }
+      .preview-inner { grid-template-columns: 1fr; }
+      .mock-sidebar { display: none; }
+      .grid, .steps { grid-template-columns: 1fr 1fr; }
+      .cta { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .grid, .steps { grid-template-columns: 1fr; }
+      .mock-cards { grid-template-columns: 1fr; }
+      .preview-inner { padding: 18px; }
+      .hero-actions .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="SmartScan home">
+        <span class="logo">S</span><span>SmartScan <span style="color:#72caff">3.0</span></span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#technology">Technology</a>
+        <a href="#getting-started">Getting started</a>
+      </nav>
+      <a class="button secondary" href="https://github.com/iamabirdas/SmartScan-3.0">View repository ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="eyebrow">✦ DOCUMENT INTELLIGENCE TOOLKIT · VERSION 3.0</div>
+      <h1><span class="gradient">Your documents.</span><br>Smarter, clearer, more useful.</h1>
+      <p class="lead">An AI-powered document scanning and processing toolkit bringing image enhancement, batch workflows, PDF creation, multilingual OCR and translation into one workspace.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/iamabirdas/SmartScan-3.0">Explore the project <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://colab.research.google.com/">Open Google Colab</a>
+      </div>
+      <div class="meta">Built with Python · Gradio · OpenCV · PyTorch · Hugging Face</div>
+
+      <div class="preview" aria-label="Illustrative preview of the SmartScan workspace">
+        <div class="preview-inner">
+          <aside class="mock-sidebar">
+            <div class="brand"><span class="logo">S</span> SmartScan</div>
+            <div class="mock-label">Workspace</div>
+            <div class="mock-item active">⌂ &nbsp; Dashboard</div>
+            <div class="mock-item">▧ &nbsp; Document Scanner</div>
+            <div class="mock-item">✎ &nbsp; Image Editor</div>
+            <div class="mock-item">▦ &nbsp; Batch Studio</div>
+            <div class="mock-item">▤ &nbsp; PDF Studio</div>
+            <div class="mock-item">文 &nbsp; OCR Workspace</div>
+            <div class="mock-item">▥ &nbsp; Analytics</div>
+          </aside>
+          <div class="mock-main">
+            <div class="kicker">SMARTSCAN WORKSPACE</div>
+            <h3>Everything for your documents.</h3>
+            <p>A unified toolkit for scanning, editing, extracting and organizing.</p>
+            <div class="mock-cards">
+              <div class="mock-card"><span class="mock-icon">▧</span><strong>Document Scanner</strong></div>
+              <div class="mock-card"><span class="mock-icon">文</span><strong>Multilingual OCR</strong></div>
+              <div class="mock-card"><span class="mock-icon">▤</span><strong>PDF Studio</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Capabilities</div>
+          <h2>Seven focused workspaces.</h2>
+          <p>Move from image capture to document output using tools designed to work together.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-icon">⌂</div><h3>Dashboard</h3><p>A central starting point for the SmartScan tools and workflows.</p></article>
+          <article class="card"><div class="card-icon">▧</div><h3>Document Scanner</h3><p>Detect document boundaries, crop, rotate, resize and enhance scans.</p></article>
+          <article class="card"><div class="card-icon">✎</div><h3>Image Editor</h3><p>Adjust brightness and contrast, apply image modes and refine document images.</p></article>
+          <article class="card"><div class="card-icon">▦</div><h3>Batch Studio</h3><p>Apply processing workflows to multiple images in one session.</p></article>
+          <article class="card"><div class="card-icon">▤</div><h3>PDF Studio</h3><p>Turn image files into organized PDF documents.</p></article>
+          <article class="card"><div class="card-icon">文</div><h3>OCR &amp; Translation</h3><p>Extract text from supported English, Hindi and Bengali documents, with translation options.</p></article>
+          <article class="card"><div class="card-icon">▥</div><h3>Analytics Studio</h3><p>Inspect image properties, histograms and edge-detection results.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="technology">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Under the hood</div>
+          <h2>Technology stack</h2>
+          <p>SmartScan combines Python-based image processing with a browser-based Gradio interface and machine-learning tools.</p>
+        </div>
+        <div class="tech">
+          <span class="chip">Python</span><span class="chip">Google Colab</span><span class="chip">Gradio</span>
+          <span class="chip">OpenCV</span><span class="chip">Pillow</span><span class="chip">PyTorch</span>
+          <span class="chip">IndicOCR</span><span class="chip">Hugging Face Transformers</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="getting-started">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Get started</div>
+          <h2>Run the notebook in Google Colab.</h2>
+          <p>The GitHub repository provides the project files. The live Gradio interface runs when the notebook is launched in an active Colab session.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Open the repository</h3><p>Visit the public SmartScan 3.0 GitHub repository and open the notebook file.</p></article>
+          <article class="step"><h3>Open in Colab</h3><p>Download the notebook and upload it to Google Colab. Select a GPU runtime when available.</p></article>
+          <article class="step"><h3>Run the cells</h3><p>Execute the notebook cells in order, complete any required model access setup, and launch the Gradio interface.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta">
+        <div>
+          <div class="kicker">Explore the project</div>
+          <h2>Take a closer look at SmartScan 3.0.</h2>
+          <p>Browse the source code, review the notebook and follow the project's development.</p>
+        </div>
+        <a class="button primary" href="https://github.com/iamabirdas/SmartScan-3.0">Visit GitHub repository ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 SmartScan 3.0 · Project showcase</span>
+      <span><a href="https://github.com/iamabirdas">GitHub · Abir Das</a></span>
+    </div>
+  </footer>
+</body>
+</html>
